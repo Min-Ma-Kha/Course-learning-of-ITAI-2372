@@ -1,0 +1,34 @@
+{
+  "title": "Lifestyle scene visual test",
+  "format": "16:9",
+  "brand": {
+    "name": "TrailRunner",
+    "product_name": "TrailRunner Leather Boots",
+    "primary": "#23302A",
+    "accent": "#C8742C",
+    "text": "#FFFFFF"
+  },
+  "voice": {"name": "af_heart", "speed": 1.0},
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "hook",
+      "visual": {"photo": "photos/photo-1.jpg", "focus": [0.5, 0.55], "zoom": [1.0, 1.08]},
+      "on_screen": "Built for the trail.",
+      "narration": "Loose dirt. Rocky climbs. Long miles."
+    },
+    {
+      "id": "s2",
+      "type": "lifestyle",
+      "visual": {"clip": "../clips/demo_trail.mp4", "label": "AI-generated"},
+      "on_screen": "",
+      "narration": "Real hikers. Real trails. The TrailRunner holds up wherever you go."
+    },
+    {
+      "id": "s3",
+      "type": "cta_end",
+      "on_screen": "Shop TrailRunner today",
+      "narration": "TrailRunner Leather Boots. Find your pair today."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Preview — ShelfMic{% endblock %}
+{% block content %}
+<h1>Preview</h1>
+
+{% if not run_dir %}
+  <div class="page-center">
+    <div class="spinner"></div>
+    <p id="status-msg" class="status-text">Rendering preview…</p>
+    <p id="error-msg" class="error-banner" style="display:none"></p>
+  </div>
+  <script>
+  (function poll() {
+    fetch('/status')
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        var msg = document.getElementById('status-msg');
+        var err = document.getElementById('error-msg');
+        msg.textContent = data.message || data.status;
+        if (data.status === 'done') {
+          window.location.reload();
+        } else if (data.status === 'error') {
+          msg.textContent = 'Render failed.';
+          err.textContent = data.error;
+          err.style.display = '';
+          document.querySelector('.spinner').style.display = 'none';
+        } else {
+          setTimeout(poll, 2000);
+        }
+      })
+      .catch(function() { setTimeout(poll, 2000); });
+  })();
+  </script>
+
+{% else %}
+  {% if report %}
+  <p class="report-summary">
+    {{ report.total_seconds }}s &nbsp;·&nbsp;
+    {{ report.scenes | length }} scenes &nbsp;·&nbsp;
+    {{ report.format }} &nbsp;·&nbsp;
+    preview mode
+  </p>
+  {% endif %}
+
+  <img src="/runs/{{ run_dir }}/stills.png" alt="Scene stills contact sheet"
+       class="stills-img">
+
+  {% if report and report.files and report.files.video %}
+  <video controls class="preview-video">
+    <source src="/runs/{{ run_dir }}/{{ report.files.video }}" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  {% endif %}
+
+  <div class="approve-bar">
+    <a href="/plan" class="btn-secondary">&larr; Edit Plan</a>
+    <form method="POST" action="/plan/approve" style="display:inline">
+      <button type="submit" class="btn-primary">Approve — Render Final Video &rarr;</button>
+    </form>
+  </div>
+{% endif %}
+{% endblock %}

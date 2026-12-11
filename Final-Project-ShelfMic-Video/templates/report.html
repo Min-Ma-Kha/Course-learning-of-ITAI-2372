@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Evaluation Report — ShelfMic{% endblock %}
+{% block content %}
+<h1>Evaluation Report</h1>
+
+<div class="eval-grid">
+
+  <div class="eval-card">
+    <h2>Rubric Scores</h2>
+    {% if eval.rubric_before %}
+    <table class="rubric-table">
+      <thead>
+        <tr>
+          <th>Criterion</th>
+          <th>Before Critic</th>
+          <th>After Critic</th>
+          <th>&#916;</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for criterion in eval.rubric_after %}
+        <tr>
+          <td>{{ criterion }}</td>
+          <td class="score">{{ eval.rubric_before.get(criterion, '—') }}</td>
+          <td class="score">{{ eval.rubric_after[criterion] }}</td>
+          <td class="delta {% if eval.rubric_delta.get(criterion, 0) > 0 %}pos
+              {% elif eval.rubric_delta.get(criterion, 0) < 0 %}neg{% endif %}">
+            {% set d = eval.rubric_delta.get(criterion, 0) %}
+            {{ '+' + d|string if d > 0 else d }}
+          </td>
+        </tr>
+        {% endfor %}
+        <tr class="avg-row">
+          <td><strong>Average</strong></td>
+          <td class="score"><strong>{{ eval.avg_before }}</strong></td>
+          <td class="score"><strong>{{ eval.avg_after }}</strong></td>
+          <td class="delta {% if eval.avg_after > eval.avg_before %}pos
+              {% elif eval.avg_after < eval.avg_before %}neg{% endif %}">
+            {% set d = (eval.avg_after - eval.avg_before) | round(2) %}
+            {{ '+' + d|string if d > 0 else d }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="pass-status {% if eval.final_passed %}passed{% else %}failed{% endif %}">
+      Critic: {{ 'PASSED' if eval.final_passed else 'NEEDS REVIEW' }}
+      ({{ eval.critic_rounds }} round{{ 's' if eval.critic_rounds != 1 else '' }})
+    </p>
+    {% else %}
+    <p class="muted">No Critic scores recorded (Critic may have been skipped).</p>
+    {% endif %}
+  </div>
+
+  <div class="eval-card">
+    <h2>Truth Gate</h2>
+    <p class="stat-big">{{ eval.claims_caught }}</p>
+    <p class="stat-label">claim{{ 's' if eval.claims_caught != 1 else '' }} flagged</p>
+    <p class="muted" style="margin-top:.5rem">
+      The claims checker scanned every narration line against approved facts.
+      Flagged claims triggered a Writer revision.
+    </p>
+  </div>
+
+  <div class="eval-card">
+    <h2>Timings</h2>
+    <ul class="timing-list">
+      <li><strong>Pipeline</strong> (AI + planning): {{ eval.pipeline_seconds }}s</li>
+      {% if eval.render_seconds %}
+      <li><strong>Render</strong> (frames + ffmpeg): {{ eval.render_seconds }}s</li>
+      {% endif %}
+    </ul>
+  </div>
+
+  <div class="eval-card">
+    <h2>Cost</h2>
+    <p class="stat-big">$0</p>
+    <p class="stat-label">total API cost</p>
+    <p class="muted" style="margin-top:.5rem">
+      Gemini free tier &nbsp;·&nbsp; Groq free tier &nbsp;·&nbsp;
+      Kokoro (local) &nbsp;·&nbsp; Pexels / Pixabay free tiers
+    </p>
+  </div>
+
+</div>
+
+<div class="eval-actions">
+  <a href="/rate" class="btn-primary">Rate This Video (ABCD)</a>
+  <a href="/ratings" class="btn-secondary">View All Ratings</a>
+  {% if run_dir %}
+  <a href="/runs/{{ run_dir }}/eval.json" class="btn-secondary" download>
+    Download eval.json
+  </a>
+  {% endif %}
+</div>
+{% endblock %}

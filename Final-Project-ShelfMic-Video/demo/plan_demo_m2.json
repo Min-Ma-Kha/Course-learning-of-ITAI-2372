@@ -1,0 +1,180 @@
+{
+  "title": "TrailRunner Leather Boots - M2 demo (16:9)",
+  "format": "16:9",
+  "brand": {
+    "name": "TrailRunner",
+    "product_name": "TrailRunner Leather Boots",
+    "logo": "logo.png",
+    "primary": "#23302A",
+    "accent": "#C8742C",
+    "text": "#FFFFFF"
+  },
+  "voice": {
+    "name": "af_heart",
+    "speed": 1.0
+  },
+  "music": {
+    "file": "../assets/music/placeholder.wav",
+    "volume": 0.35
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "hook",
+      "visual": {
+        "photo": "photos/photo-1.jpg",
+        "focus": [
+          0.72,
+          0.55
+        ],
+        "zoom": [
+          1.0,
+          1.08
+        ],
+        "label": "AI-generated"
+      },
+      "on_screen": "Built for the trail.",
+      "narration": "Loose dirt. Rocky climbs. Long miles. Your boots should keep up.",
+      "fact_ids": []
+    },
+    {
+      "id": "s2",
+      "type": "product_hero",
+      "visual": {
+        "photo": "photos/photo-2.jpg",
+        "focus": [
+          0.72,
+          0.4
+        ],
+        "zoom": [
+          1.08,
+          1.0
+        ],
+        "label": "AI-generated"
+      },
+      "on_screen": "Full-grain leather upper",
+      "narration": "Meet the TrailRunner Leather Boots, with a full-grain leather upper.",
+      "fact_ids": [
+        "f1"
+      ]
+    },
+    {
+      "id": "s3",
+      "type": "detail",
+      "visual": {
+        "photo": "photos/photo-4.jpg",
+        "focus": [
+          0.6,
+          0.4
+        ],
+        "zoom": [
+          1.1,
+          1.3
+        ],
+        "label": "AI-generated"
+      },
+      "on_screen": "Padded ankle collar",
+      "narration": "A padded ankle collar wraps around your ankle.",
+      "fact_ids": [
+        "f3"
+      ]
+    },
+    {
+      "id": "s4",
+      "type": "feature_card",
+      "visual": {
+        "photo": "photos/photo-3.jpg",
+        "focus": [
+          0.55,
+          0.55
+        ],
+        "zoom": [
+          1.0,
+          1.1
+        ],
+        "label": "AI-generated"
+      },
+      "on_screen": "Lugged rubber sole",
+      "narration": "A lugged rubber sole gives you grip on the trail.",
+      "fact_ids": [
+        "f2"
+      ]
+    },
+    {
+      "id": "s5",
+      "type": "feature_card",
+      "visual": {
+        "photo": "photos/howto-lacing.jpg",
+        "focus": [
+          0.5,
+          0.45
+        ],
+        "zoom": [
+          1.0,
+          1.08
+        ],
+        "label": "AI-generated"
+      },
+      "on_screen": "Lace-up closure",
+      "narration": "The lace-up closure lets you adjust the fit.",
+      "fact_ids": [
+        "f4"
+      ]
+    },
+    {
+      "id": "s6",
+      "type": "lifestyle",
+      "visual": {
+        "clip": "../clips/demo_trail.mp4",
+        "label": "Demo clip"
+      },
+      "on_screen": "",
+      "narration": "Lace them up and hit the trail.",
+      "fact_ids": [
+        "f4"
+      ]
+    },
+    {
+      "id": "s7",
+      "type": "spec_sheet",
+      "on_screen": "By the numbers",
+      "narration": "Full-grain leather upper, lugged rubber sole, padded collar, lace-up fit. Available in US sizes seven through fourteen.",
+      "specs": [
+        "Upper: Full-grain leather",
+        "Sole: Lugged rubber",
+        "Collar: Padded",
+        "Fit: Lace-up",
+        "Sizes: US 7–14"
+      ],
+      "fact_ids": [
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5"
+      ]
+    },
+    {
+      "id": "s8",
+      "type": "how_to_steps",
+      "on_screen": "Find your fit",
+      "narration": "Pick your size, then use the laces to set the fit.",
+      "steps": [
+        "Pick your size: US 7–14",
+        "Loosen the laces",
+        "Lace up snug"
+      ],
+      "fact_ids": [
+        "f4",
+        "f5"
+      ]
+    },
+    {
+      "id": "s9",
+      "type": "cta_end",
+      "on_screen": "Shop TrailRunner today",
+      "narration": "TrailRunner Leather Boots. Find your pair today.",
+      "fact_ids": []
+    }
+  ]
+}

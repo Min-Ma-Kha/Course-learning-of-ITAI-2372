@@ -1,0 +1,27 @@
+{
+  "title": "How-to steps visual test",
+  "format": "16:9",
+  "brand": {
+    "name": "TrailRunner",
+    "product_name": "TrailRunner Leather Boots",
+    "primary": "#23302A",
+    "accent": "#C8742C",
+    "text": "#FFFFFF"
+  },
+  "voice": {"name": "af_heart", "speed": 1.0},
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "how_to_steps",
+      "on_screen": "How to care for your boots",
+      "narration": "Three easy steps to keep your boots in great shape for years.",
+      "steps": ["Clean with a soft brush", "Apply leather conditioner", "Store away from direct heat"]
+    },
+    {
+      "id": "s2",
+      "type": "cta_end",
+      "on_screen": "Shop TrailRunner today",
+      "narration": "TrailRunner Leather Boots. Find your pair today."
+    }
+  ]
+}

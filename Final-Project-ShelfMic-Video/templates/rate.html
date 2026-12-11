@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Rate This Video — ShelfMic{% endblock %}
+{% block content %}
+<div class="rate-page">
+  <h1>Rate This Video</h1>
+  <p class="subtitle">Score each criterion 1–5 based on Google's ABCD framework for effective video ads.</p>
+
+  {% if run_dir and report and report.files and report.files.stills %}
+  <img src="/runs/{{ run_dir }}/{{ report.files.stills }}" alt="Scene stills"
+       class="stills-img" style="margin-bottom:1.5rem">
+  {% endif %}
+
+  <form method="POST" action="/rate/submit" class="rate-form">
+
+    <label for="rater">Your name <span class="optional">(optional)</span>
+      <input type="text" id="rater" name="rater" placeholder="e.g. Alex">
+    </label>
+
+    {% set criteria = [
+      ('attention',  'Attention',  'The hook shows the product or its main benefit in the first 5 seconds'),
+      ('branding',   'Branding',   'Product name shown and spoken early, and again at the end'),
+      ('connection', 'Connection', 'Benefits tied to the audience needs; tone and words fit the age group'),
+      ('direction',  'Direction',  'A clear call to action, more direct toward the end'),
+    ] %}
+
+    {% for name, label, hint in criteria %}
+    <fieldset class="criterion">
+      <legend>{{ label }}</legend>
+      <p class="criterion-hint">{{ hint }}</p>
+      <div class="stars">
+        {% for n in range(1, 6) %}
+        <label class="star-label">
+          <input type="radio" name="{{ name }}" value="{{ n }}"
+                 {% if n == 3 %}checked{% endif %} required>
+          <span class="star-btn">{{ n }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+    {% endfor %}
+
+    <label for="comments">Comments <span class="optional">(optional)</span>
+      <textarea id="comments" name="comments" rows="3"
+                placeholder="What worked? What could improve?"></textarea>
+    </label>
+
+    <button type="submit" class="btn-primary">Submit Rating</button>
+  </form>
+</div>
+{% endblock %}

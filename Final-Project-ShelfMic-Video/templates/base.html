@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ShelfMic Video{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+  <nav>
+    <a class="brand" href="/">ShelfMic Video</a>
+    <span class="nav-links">
+      {% if request.endpoint != 'index' %}
+      <a href="/">New Video</a>
+      {% endif %}
+      {% if request.endpoint not in ('index', 'generating') and 'plan_dict' in session or '' %}{% endif %}
+    </span>
+  </nav>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

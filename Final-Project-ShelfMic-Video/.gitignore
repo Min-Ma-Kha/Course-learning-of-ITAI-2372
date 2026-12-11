@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Secrets and local settings
+.env
+
+# Large or generated files
+models/*.onnx
+models/*.bin
+runs/
+*.mp4
+*.wav
+
+# Music files (licenses are recorded in assets/music/sources.json)
+assets/music/*.mp3
+assets/music/*.wav

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Ratings — ShelfMic{% endblock %}
+{% block content %}
+<h1>Classmate Ratings</h1>
+
+{% if ratings %}
+<div class="ratings-summary">
+  <h2>Average Scores ({{ ratings | length }} rating{{ 's' if ratings | length != 1 else '' }})</h2>
+  <div class="avg-grid">
+    {% for criterion, avg in avg_scores.items() %}
+    <div class="avg-card">
+      <div class="avg-score">{{ avg }}</div>
+      <div class="avg-label">{{ criterion | capitalize }}</div>
+      <div class="score-bar">
+        <div class="score-fill" style="width:{{ (avg / 5 * 100) | round }}%"></div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% set overall = (avg_scores.values() | list | sum / avg_scores | length) | round(2) %}
+  <p class="overall-avg">Overall average: <strong>{{ overall }}</strong> / 5</p>
+</div>
+
+<h2>Individual Ratings</h2>
+<div class="ratings-list">
+{% for r in ratings %}
+<div class="rating-card">
+  <div class="rating-header">
+    <span class="rater-name">{{ r.rater }}</span>
+    <span class="rating-avg">avg {{ r.avg }}/5</span>
+  </div>
+  <div class="rating-scores">
+    {% for criterion, score in r.scores.items() %}
+    <span class="score-chip">{{ criterion }}: {{ score }}</span>
+    {% endfor %}
+  </div>
+  {% if r.comments %}
+  <p class="rating-comment">{{ r.comments }}</p>
+  {% endif %}
+</div>
+{% endfor %}
+</div>
+
+{% else %}
+<p class="muted">No ratings yet. <a href="/rate">Be the first to rate!</a></p>
+{% endif %}
+
+<div class="eval-actions" style="margin-top:1.5rem">
+  <a href="/rate" class="btn-primary">Add a Rating</a>
+  <a href="/report" class="btn-secondary">View Eval Report</a>
+</div>
+{% endblock %}

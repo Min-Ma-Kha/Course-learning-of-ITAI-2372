@@ -1,0 +1,53 @@
+{
+  "product_name": "TrailRunner Leather Boots",
+  "brand": {
+    "name": "TrailRunner",
+    "primary": "#23302A",
+    "accent": "#C8742C",
+    "text": "#FFFFFF",
+    "logo": "logo.png"
+  },
+  "facts": [
+    {
+      "id": "f1",
+      "text": "Full-grain leather upper"
+    },
+    {
+      "id": "f2",
+      "text": "Lugged rubber sole for trail grip"
+    },
+    {
+      "id": "f3",
+      "text": "Padded ankle collar"
+    },
+    {
+      "id": "f4",
+      "text": "Lace-up closure for adjustable fit"
+    },
+    {
+      "id": "f5",
+      "text": "Available in US sizes 7 through 14"
+    }
+  ],
+  "audience": "Outdoor enthusiasts and day hikers aged 25-45",
+  "tone": "casual",
+  "format": "16:9",
+  "target_seconds": 60,
+  "photos": [
+    "photos/photo-1.jpg",
+    "photos/photo-2.jpg",
+    "photos/photo-3.jpg",
+    "photos/photo-4.jpg",
+    "photos/howto-lacing.jpg",
+    "photos/flatlay-spec.jpg"
+  ],
+  "clips": [],
+  "music": {
+    "file": "../assets/music/placeholder.wav",
+    "volume": 0.35
+  },
+  "voice": {
+    "name": "af_heart",
+    "speed": 1.0
+  }
+}

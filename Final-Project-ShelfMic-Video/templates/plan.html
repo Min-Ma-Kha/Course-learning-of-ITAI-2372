@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Review Plan — ShelfMic{% endblock %}
+{% block content %}
+<div class="plan-header">
+  <div>
+    <h1>{{ plan.title }}</h1>
+    <span class="badge">{{ plan.format }}</span>
+    <span class="badge">{{ plan.scenes | length }} scenes</span>
+  </div>
+  <div class="plan-actions">
+    <span id="save-status" class="save-status"></span>
+    <button class="btn-secondary" onclick="savePlan()">Save Changes</button>
+    <form method="POST" action="/plan/preview" style="display:inline">
+      <button type="submit" class="btn-primary">Render Preview &rarr;</button>
+    </form>
+  </div>
+</div>
+
+<div id="scenes">
+{% for scene in plan.scenes %}
+<div class="scene-card" data-id="{{ scene.id }}">
+  <div class="scene-meta">
+    <span class="scene-id">{{ scene.id }}</span>
+    <span class="scene-type type-{{ scene.type }}">{{ scene.type }}</span>
+    <span class="scene-dur">{{ scene.min_seconds }}s</span>
+    {% if scene.purpose %}<span class="scene-purpose">{{ scene.purpose }}</span>{% endif %}
+  </div>
+
+  <label>On-screen text
+    <input type="text" class="on-screen"
+           value="{{ scene.on_screen | e }}"
+           placeholder="(none)">
+  </label>
+
+  <label>Narration
+    <textarea class="narration" rows="2"
+              placeholder="(none)">{{ scene.narration | e }}</textarea>
+  </label>
+
+  {% if scene.specs %}
+  <div class="scene-specs">
+    <strong>Specs:</strong>
+    {% for sp in scene.specs %}<span class="spec-pill">{{ sp }}</span>{% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endfor %}
+</div>
+
+{% if meta and meta.critique %}
+<details class="critique-details">
+  <summary>AI Critique ({{ 'PASSED' if meta.critique.final_passed else 'needs review' }})</summary>
+  {% for round in meta.critique.rounds %}
+  <div class="critique-round">
+    <strong>Round {{ round.round }}</strong>
+    {% if round.scores %}
+    <ul class="scores">
+      {% for k, v in round.scores.items() %}
+      <li>{{ k }}: {{ v }}/5</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    {% if round.issues %}
+    <p class="issues">Issues: {{ round.issues | join('; ') }}</p>
+    {% endif %}
+  </div>
+  {% endfor %}
+</details>
+{% endif %}
+
+<script>
+var _planData = {{ plan | tojson }};
+
+function collectPlan() {
+  document.querySelectorAll('.scene-card').forEach(function(card) {
+    var id = card.dataset.id;
+    var scene = _planData.scenes.find(function(s) { return s.id === id; });
+    if (scene) {
+      scene.on_screen = card.querySelector('.on-screen').value;
+      scene.narration  = card.querySelector('.narration').value;
+    }
+  });
+  return _planData;
+}
+
+function savePlan() {
+  var status = document.getElementById('save-status');
+  status.textContent = 'Saving…';
+  status.className = 'save-status';
+  fetch('/plan/save', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(collectPlan())
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(data) {
+    if (data.ok) {
+      status.textContent = 'Saved.';
+      status.className = 'save-status saved';
+    } else {
+      status.textContent = 'Error: ' + data.error;
+      status.className = 'save-status error';
+    }
+  })
+  .catch(function(e) {
+    status.textContent = 'Save failed.';
+    status.className = 'save-status error';
+  });
+}
+</script>
+{% endblock %}

@@ -1,0 +1,96 @@
+{
+  "title": "TrailRunner Leather Boots - M1 demo (16:9)",
+  "format": "16:9",
+  "brand": {
+    "name": "TrailRunner",
+    "product_name": "TrailRunner Leather Boots",
+    "logo": "logo.png",
+    "primary": "#23302A",
+    "accent": "#C8742C",
+    "text": "#FFFFFF"
+  },
+  "voice": {
+    "name": "af_heart",
+    "speed": 1.0
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "hook",
+      "visual": {
+        "photo": "photos/photo-1.jpg",
+        "focus": [
+          0.72,
+          0.55
+        ],
+        "zoom": [
+          1.0,
+          1.08
+        ],
+        "label": "AI-generated"
+      },
+      "on_screen": "Built for the trail.",
+      "narration": "Loose dirt. Rocky climbs. Long miles. Your boots should keep up."
+    },
+    {
+      "id": "s2",
+      "type": "product_hero",
+      "visual": {
+        "photo": "photos/photo-2.jpg",
+        "focus": [
+          0.72,
+          0.4
+        ],
+        "zoom": [
+          1.08,
+          1.0
+        ],
+        "label": "AI-generated"
+      },
+      "on_screen": "Full-grain leather upper",
+      "narration": "Meet the TrailRunner Leather Boots, with a full-grain leather upper."
+    },
+    {
+      "id": "s3",
+      "type": "feature_card",
+      "visual": {
+        "photo": "photos/photo-3.jpg",
+        "focus": [
+          0.55,
+          0.55
+        ],
+        "zoom": [
+          1.0,
+          1.1
+        ],
+        "label": "AI-generated"
+      },
+      "on_screen": "Lugged rubber sole",
+      "narration": "A lugged rubber sole is made for loose, uneven ground."
+    },
+    {
+      "id": "s4",
+      "type": "feature_card",
+      "visual": {
+        "photo": "photos/photo-4.jpg",
+        "focus": [
+          0.5,
+          0.45
+        ],
+        "zoom": [
+          1.12,
+          1.02
+        ],
+        "label": "AI-generated"
+      },
+      "on_screen": "Lace-up fit, padded collar",
+      "narration": "The lace-up fit and padded collar hold your foot in place."
+    },
+    {
+      "id": "s5",
+      "type": "cta_end",
+      "on_screen": "Shop TrailRunner today",
+      "narration": "TrailRunner Leather Boots. Find your pair today."
+    }
+  ]
+}

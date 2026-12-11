@@ -1,0 +1,27 @@
+{
+  "title": "Spec sheet visual test",
+  "format": "16:9",
+  "brand": {
+    "name": "TrailRunner",
+    "product_name": "TrailRunner Leather Boots",
+    "primary": "#23302A",
+    "accent": "#C8742C",
+    "text": "#FFFFFF"
+  },
+  "voice": {"name": "af_heart", "speed": 1.0},
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "spec_sheet",
+      "on_screen": "By the numbers",
+      "narration": "Light enough for the trail, tough enough to last a decade.",
+      "specs": ["Weight: 1.2 kg", "Upper: Full-grain leather", "Sole: Lugged rubber", "Lining: Moisture-wicking", "Sizes: US 7–14"]
+    },
+    {
+      "id": "s2",
+      "type": "cta_end",
+      "on_screen": "Shop TrailRunner today",
+      "narration": "TrailRunner Leather Boots. Find your pair today."
+    }
+  ]
+}
