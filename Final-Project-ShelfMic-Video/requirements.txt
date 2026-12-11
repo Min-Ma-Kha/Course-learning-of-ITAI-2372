@@ -1,7 +1,7 @@
 # Milestone 1: rendering and voice
 numpy>=1.26
 Pillow>=10.1
-kokoro-onnx>=0.4     # free local voice (needs the model files in models/, see SETUP.md)
+kokoro-onnx>=0.4     # free local voice (needs the model files in models/, see README.md, step 4)
 
 # Milestone 3: AI roles (Gemini API via requests, no vendor SDK)
 requests>=2.31
@@ -11,3 +11,6 @@ python-dotenv>=1.0   # read settings from .env
 
 # Development
 pytest>=8
+
+# Milestone 7: web app
+flask>=3.0
